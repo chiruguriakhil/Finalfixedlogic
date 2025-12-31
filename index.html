@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akhil ❤️ Mamatha</title>
+
+<style>
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:radial-gradient(circle at top,#3a004d,#0b0012);
+ color:#fff;
+ overflow:hidden;
+}
+.cross{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+font-size:260px;opacity:.06;pointer-events:none}
+.page{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+.page.active{display:flex;animation:fade 1s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.card{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);
+border-radius:30px;padding:28px;max-width:420px;width:95%;text-align:center}
+
+button{padding:14px 34px;border:none;border-radius:40px;background:#ffd1e8;
+color:#4b0033;font-size:18px;margin:10px;cursor:pointer;
+box-shadow:0 0 20px #ff9ad5;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 35px #ffb6e6}}
+
+.flowers span{position:fixed;top:-10%;font-size:26px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(120vh) rotate(360deg)}}
+
+.row{display:flex;justify-content:space-between;font-size:64px}
+.small{font-size:16px;margin-top:6px}
+
+canvas{background:#fff;border-radius:10px;width:100%;height:140px}
+
+.hidden{display:none}
+.bigEmoji{font-size:140px;animation:fade 1s}
+</style>
+</head>
+
+<body>
+<div class="cross">✝️</div>
+<div class="flowers" id="flowers"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+ <div class="card">
+  <h2>Will you be my wife?</h2>
+  <button onclick="go(2)">YES – I want to be your wife</button>
+  <button onclick="go(1.5)">NO</button>
+ </div>
+</div>
+
+<!-- NO PASSWORD -->
+<div class="page" id="p1.5">
+ <div class="card">
+  <p>Enter password to try again</p>
+  <input id="pwd" style="padding:10px;border-radius:10px">
+  <button onclick="checkPwd()">Submit</button>
+ </div>
+</div>
+
+<!-- PAGE 2 CERT -->
+<div class="page" id="p2">
+ <div class="card">
+  <h2>Marriage Promise Certificate</h2>
+  <p>✝️ Witness: Lord Jesus Christ</p>
+  <p><b>Husband:</b> AKHIL</p>
+  <p><b>Wife:</b> MAMATHA</p>
+  <p><b>Date:</b> 31 December 2025</p>
+  <p style="font-size:15px">
+   I, Akhil, promise before God to love, protect, respect, and stand with Mamatha
+   in every season of life, in joy and in sorrow, from this day forward.
+  </p>
+  <p><b>Wife Signature:</b></p>
+  <canvas id="sig"></canvas>
+  <button onclick="go(3)">Seal 🔐</button>
+ </div>
+</div>
+
+<!-- SEALED -->
+<div class="page" id="p3">
+ <div class="card">
+  <p>✝️ What God has joined together is now sealed.</p>
+  <button onclick="go(4)">Start Our Journey</button>
+ </div>
+</div>
+
+<!-- KISS HUG -->
+<div class="page" id="p4">
+ <div class="card">
+  <div class="row">
+    <div>🤵<div class="small">Akhil</div></div>
+    <div>👰<div class="small">Mamatha</div></div>
+  </div>
+  <button onclick="kiss()">Kiss 😘</button>
+  <button onclick="hug()">Hug 🫂</button>
+ </div>
+</div>
+
+<!-- RESULT -->
+<div class="page" id="p5">
+ <div class="card">
+  <div id="result" class="bigEmoji"></div>
+  <p>I love you ra naa Mamatha<br>Naa mudhula pellamaaa ❤️🫂😭😩</p>
+ </div>
+</div>
+
+<script>
+function go(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active')}
+
+function checkPwd(){if(document.getElementById('pwd').value==='7')go(1);else alert('Wrong password')}
+
+let c=document.getElementById('sig'),ctx=c.getContext('2d'),d=false;
+c.onmousedown=()=>d=true;
+c.onmouseup=()=>{d=false;ctx.beginPath()};
+c.onmousemove=e=>{if(!d)return;let r=c.getBoundingClientRect();
+ctx.lineWidth=2;ctx.lineTo(e.clientX-r.left,e.clientY-r.top);ctx.stroke();
+ctx.beginPath();ctx.moveTo(e.clientX-r.left,e.clientY-r.top);}
+
+function kiss(){go(5);document.getElementById('result').innerText='😘'}
+function hug(){go(5);document.getElementById('result').innerText='🫂'}
+
+const flowers=document.getElementById("flowers");
+const em=["🌸","🌺","🌼","🌹","💐"];
+for(let i=0;i<30;i++){let f=document.createElement("span");
+f.innerText=em[Math.floor(Math.random()*em.length)];
+f.style.left=Math.random()*100+"%";
+f.style.animationDuration=(6+Math.random()*6)+"s";
+flowers.appendChild(f);}
+</script>
+</body>
+</html>
